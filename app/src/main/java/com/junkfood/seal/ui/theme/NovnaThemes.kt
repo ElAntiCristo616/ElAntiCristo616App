@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.junkfood.seal.util.PreferenceUtil
+import com.junkfood.seal.util.NOVNA_THEME_ID
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
