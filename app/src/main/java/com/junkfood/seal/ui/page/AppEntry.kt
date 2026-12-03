@@ -41,6 +41,8 @@ import com.junkfood.seal.ui.common.animatedComposableVariant
 import com.junkfood.seal.ui.common.arg
 import com.junkfood.seal.ui.common.id
 import com.junkfood.seal.ui.common.slideInVerticallyComposable
+import com.junkfood.seal.ui.theme.NovnaThemeBackground
+import com.junkfood.seal.ui.theme.NovnaThemeStore
 import com.junkfood.seal.ui.page.command.TaskListPage
 import com.junkfood.seal.ui.page.command.TaskLogPage
 import com.junkfood.seal.ui.page.downloadv2.configure.DownloadDialogViewModel
@@ -113,6 +115,8 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
     }
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        // Escena viva del tema Novna (foto + partículas + criaturas) detrás de todo.
+        NovnaThemeBackground(theme = NovnaThemeStore.currentTheme)
         NavigationDrawer(
             windowWidth = windowWidth,
             drawerState = drawerState,

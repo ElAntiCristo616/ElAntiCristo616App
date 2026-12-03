@@ -115,6 +115,10 @@ import com.junkfood.seal.ui.common.LocalDarkTheme
 import com.junkfood.seal.ui.common.LocalFixedColorRoles
 import com.junkfood.seal.ui.common.LocalWindowWidthState
 import com.junkfood.seal.ui.component.SealModalBottomSheet
+import com.junkfood.seal.ui.theme.CuteNovnaTheme
+import com.junkfood.seal.ui.theme.NovnaThemePickerDialog
+import com.junkfood.seal.ui.theme.NovnaThemeStore
+import com.junkfood.seal.ui.theme.ThemePickerButton
 import com.junkfood.seal.ui.component.SelectionGroupDefaults
 import com.junkfood.seal.ui.component.SelectionGroupItem
 import com.junkfood.seal.ui.component.SelectionGroupRow
@@ -346,6 +350,7 @@ fun DownloadPageImplV2(
         }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var showThemePicker by remember { mutableStateOf(false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     var selectedTask by remember { mutableStateOf<Task?>(null) }
@@ -368,7 +373,7 @@ fun DownloadPageImplV2(
 
     Scaffold(
         modifier = modifier.fillMaxSize().statusBarsPadding(),
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = Color.Transparent,
         floatingActionButton = { FABs(modifier = Modifier, downloadCallback = downloadCallback) },
     ) { windowInsetsPadding ->
         val lazyListState = rememberLazyGridState()
@@ -402,8 +407,14 @@ fun DownloadPageImplV2(
             CompositionLocalProvider(LocalOverscrollFactory provides null) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Spacer(Modifier.height(with(LocalDensity.current) { headerOffset.toDp() }))
-                    ChristmasGarland(modifier = Modifier.fillMaxWidth())
-                    Header(onMenuOpen = onMenuOpen, modifier = Modifier.padding(horizontal = 16.dp))
+                    if (NovnaThemeStore.currentThemeId == CuteNovnaTheme.NAVIDAD.id) {
+                        ChristmasGarland(modifier = Modifier.fillMaxWidth())
+                    }
+                    Header(
+                        onMenuOpen = onMenuOpen,
+                        onShowThemePicker = { showThemePicker = true },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                     // ElAntiCristo616 App (principiantes): el campo para pegar el enlace
                     // siempre visible al abrir la app, sin tener que desplegar nada.
                     UrlInputCard(
@@ -537,8 +548,14 @@ fun DownloadPageImplV2(
                 )
             }
         }
-        SnowfallOverlay(modifier = Modifier.fillMaxSize())
         }
+    }
+    if (showThemePicker) {
+        NovnaThemePickerDialog(
+            currentThemeId = NovnaThemeStore.currentThemeId,
+            onSelect = { NovnaThemeStore.select(it) },
+            onDismiss = { showThemePicker = false },
+        )
     }
     if (selectedTask != null) {
         val task = selectedTask!!
@@ -564,20 +581,32 @@ fun DownloadPageImplV2(
 }
 
 @Composable
-fun Header(modifier: Modifier = Modifier, onMenuOpen: () -> Unit = {}) {
+fun Header(
+    modifier: Modifier = Modifier,
+    onMenuOpen: () -> Unit = {},
+    onShowThemePicker: () -> Unit = {},
+) {
     val windowWidthSizeClass = LocalWindowWidthState.current
     when (windowWidthSizeClass) {
         WindowWidthSizeClass.Expanded -> {
-            HeaderExpanded(modifier = modifier)
+            HeaderExpanded(modifier = modifier, onShowThemePicker = onShowThemePicker)
         }
         else -> {
-            HeaderCompact(modifier = modifier, onMenuOpen = onMenuOpen)
+            HeaderCompact(
+                modifier = modifier,
+                onMenuOpen = onMenuOpen,
+                onShowThemePicker = onShowThemePicker,
+            )
         }
     }
 }
 
 @Composable
-private fun HeaderCompact(modifier: Modifier = Modifier, onMenuOpen: () -> Unit) {
+private fun HeaderCompact(
+    modifier: Modifier = Modifier,
+    onMenuOpen: () -> Unit,
+    onShowThemePicker: () -> Unit = {},
+) {
 
     Row(modifier = modifier.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onMenuOpen, modifier = Modifier) {
@@ -596,17 +625,24 @@ private fun HeaderCompact(modifier: Modifier = Modifier, onMenuOpen: () -> Unit)
                     fontWeight = FontWeight.Medium,
                 ),
         )
+        Spacer(modifier = Modifier.weight(1f))
+        ThemePickerButton(onClick = onShowThemePicker)
     }
 }
 
 @Composable
-private fun HeaderExpanded(modifier: Modifier = Modifier) {
+private fun HeaderExpanded(
+    modifier: Modifier = Modifier,
+    onShowThemePicker: () -> Unit = {},
+) {
     Row(modifier = modifier.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             stringResource(R.string.download_queue),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium),
         )
+        Spacer(modifier = Modifier.weight(1f))
+        ThemePickerButton(onClick = onShowThemePicker)
     }
     Spacer(Modifier.height(4.dp))
 }

@@ -208,6 +208,8 @@
     <string name="invalid_input">Invalid input</string>
     <string name="lowest_quality">Lowest quality</string>
     <string name="download_queue">Download queue</string>
+    <string name="themes">Themes</string>
+    <string name="themes_hint">Tap a theme to apply it instantly</string>
     <string name="unavailable">Unavailable</string>
     <string name="format_settings_desc">File format, video quality, subtitles</string>
     <string name="general_settings_desc">Yt-dlp version, notification, playlist</string>

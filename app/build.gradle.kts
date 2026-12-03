@@ -47,7 +47,7 @@ android {
         applicationId = "com.elanticristo616.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200_000_170
+        versionCode = 200_000_180
         check(versionCode == currentVersionCode)
 
         versionName = baseVersionName
@@ -110,7 +110,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "ElAntiCristo616 App Debug")
+            resValue("string", "app_name", "Novna Video Downloader")
         }
     }
 
@@ -125,7 +125,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "ElAntiCristo616 App Preview")
+            resValue("string", "app_name", "Novna Video Downloader Preview")
         }
 
         create("fdroid") {

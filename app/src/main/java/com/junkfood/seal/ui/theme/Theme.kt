@@ -59,31 +59,29 @@ fun SealTheme(
         }
     }
 
+    // Tema Novna activo: su paleta define fondo, superficies, acento y texto.
+    // Navidad (por defecto) es el look navideño actual: fondo pino #04140E,
+    // superficie #0E3426, acento rojo #CD2D32.
+    val novnaTheme = NovnaThemeStore.currentTheme
+    val novnaPalette =
+        if (novnaTheme.isDark) novnaTheme.palette
+        else novnaTheme.darkPalette ?: novnaTheme.palette
     val colorScheme =
-        dynamicColorScheme(!darkTheme).run {
-            // Fondo verde pino oscuro del look navideño
-            val pineScheme =
-                copy(
-                    background = Color(0xFF04140E),
-                    surface = Color(0xFF04140E),
-                    surfaceContainerLowest = Color(0xFF04140E),
-                    surfaceContainerLow = Color(0xFF0A241A),
-                    surfaceContainer = Color(0xFF0E3426),
-                    surfaceContainerHigh = Color(0xFF123B2D),
-                    surfaceContainerHighest = Color(0xFF174734),
-                )
-            if (isHighContrastModeEnabled && darkTheme)
-                pineScheme.copy(
-                    surface = Color.Black,
-                    background = Color.Black,
-                    surfaceContainerLowest = Color.Black,
-                    surfaceContainerLow = Color.Black,
-                    surfaceContainer = Color.Black,
-                    surfaceContainerHigh = Color.Black,
-                    surfaceContainerHighest = Color.Black,
-                )
-            else pineScheme
-        }
+        dynamicColorScheme(darkTheme)
+            .withCuteNovnaPalette(novnaPalette, isDark = true)
+            .let {
+                if (isHighContrastModeEnabled && darkTheme)
+                    it.copy(
+                        surface = Color.Black,
+                        background = Color.Black,
+                        surfaceContainerLowest = Color.Black,
+                        surfaceContainerLow = Color.Black,
+                        surfaceContainer = Color.Black,
+                        surfaceContainerHigh = Color.Black,
+                        surfaceContainerHighest = Color.Black,
+                    )
+                else it
+            }
 
     val textStyle =
         LocalTextStyle.current.copy(

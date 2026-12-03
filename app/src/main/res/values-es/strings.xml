@@ -434,6 +434,8 @@
     <string name="status_downloaded">Descargado</string>
     <string name="all">Todo</string>
     <string name="download_queue">Cola de descarga</string>
+    <string name="themes">Temas</string>
+    <string name="themes_hint">Toca un tema para aplicarlo al instante</string>
     <string name="select_multiple_link">Seleccione entre %1$d enlaces</string>
     <string name="show_navigation_drawer">Mostrar cajón de navegación</string>
     <string name="delete">Borrar</string>
